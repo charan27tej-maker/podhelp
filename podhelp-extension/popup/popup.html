@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PODHELP</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <div class="brand-name">PODHELP</div>
+          <div class="brand-sub">Live AI/Web Word Assistant</div>
+        </div>
+      </div>
+      <label class="switch" title="Turn PODHELP On/Off">
+        <input type="checkbox" id="enable-toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="lookup">Ask Any Word</button>
+      <button class="tab" data-tab="recent">Recent (<span id="recent-count">0</span>)</button>
+      <button class="tab" data-tab="saved">Saved (<span id="saved-count">0</span>)</button>
+    </nav>
+
+    <!-- Live Lookup Tab -->
+    <section class="panel active" id="tab-lookup">
+      <form id="lookup-form" class="search-row">
+        <input type="text" id="lookup-input" placeholder="Type ANY tough word (e.g., epistemology)..." />
+        <button type="submit" class="ask-btn">Define</button>
+      </form>
+      <div class="list" id="lookup-result">
+        <div class="empty-state">
+          Ask about <strong>any</strong> word or concept — no fixed dictionary limit.<br/><br/>
+          While watching a YouTube podcast with <strong>CC</strong> on, PODHELP automatically detects tough words in real time.
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Tab -->
+    <section class="panel" id="tab-recent">
+      <div class="list" id="recent-list"></div>
+    </section>
+
+    <!-- Saved Tab -->
+    <section class="panel" id="tab-saved">
+      <div class="list" id="saved-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Open any YouTube podcast &amp; turn on CC for live pop-ups.</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

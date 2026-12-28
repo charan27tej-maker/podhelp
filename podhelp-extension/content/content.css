@@ -1,0 +1,491 @@
+/* PODHELP YouTube Side Panel Styles */
+
+#podhelp-root {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: 344px;
+  max-height: calc(100vh - 92px);
+  z-index: 2147483640;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 18, 28, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 92, 246, 0.38);
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  overflow: hidden;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+#podhelp-root.podhelp-hidden {
+  display: none !important;
+}
+
+#podhelp-root.podhelp-minimized {
+  width: auto;
+  max-height: none;
+  border-radius: 999px;
+}
+
+#podhelp-root.podhelp-minimized .podhelp-body {
+  display: none;
+}
+
+.podhelp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(139, 92, 246, 0.14));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
+}
+
+#podhelp-root.podhelp-minimized .podhelp-header {
+  border-bottom: none;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.podhelp-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.podhelp-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.podhelp-title-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.podhelp-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+}
+
+.podhelp-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.podhelp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.podhelp-dot.paused {
+  background: #64748b;
+  box-shadow: none;
+}
+
+.podhelp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.podhelp-icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.podhelp-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.podhelp-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 150px);
+}
+
+.podhelp-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.podhelp-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+
+/* CC Prompt Banner */
+.podhelp-cc-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  font-size: 11.5px;
+  color: #fde68a;
+}
+
+.podhelp-cc-btn {
+  background: #f59e0b;
+  color: #0f172a;
+  border: none;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.podhelp-cc-btn:hover {
+  background: #fbbf24;
+}
+
+/* Live Caption Ticker */
+.podhelp-ticker {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #94a3b8;
+  min-height: 34px;
+}
+
+.podhelp-ticker-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #6366f1;
+  margin-bottom: 2px;
+}
+
+.podhelp-ticker-word {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0 2px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.podhelp-ticker-word:hover {
+  background: rgba(139, 92, 246, 0.28);
+  color: #ffffff;
+}
+
+.podhelp-ticker-word.tough {
+  color: #c4b5fd;
+  font-weight: 600;
+  text-decoration: underline dotted rgba(167, 139, 250, 0.6);
+}
+
+/* Quick Search */
+.podhelp-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.podhelp-search {
+  flex: 1;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 11px;
+  color: #f8fafc;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.podhelp-search:focus {
+  border-color: #8b5cf6;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.podhelp-search::placeholder {
+  color: #64748b;
+}
+
+.podhelp-search-btn {
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  color: #e0e7ff;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.podhelp-search-btn:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Spotlight Card */
+.podhelp-spotlight {
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.18), rgba(15, 23, 42, 0.85));
+  border: 1px solid rgba(129, 140, 248, 0.4);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  animation: podhelpPop 0.22s ease-out;
+}
+
+@keyframes podhelpPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.podhelp-spotlight-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.podhelp-term-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  text-transform: capitalize;
+}
+
+.podhelp-phonetic {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.podhelp-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.podhelp-cat-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.25);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.podhelp-time-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  cursor: pointer;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.podhelp-time-badge:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+.podhelp-save-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #94a3b8;
+  border-radius: 7px;
+  padding: 3px 7px;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.podhelp-save-btn.saved {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.podhelp-meaning {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.podhelp-example {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #94a3b8;
+  font-style: italic;
+  border-left: 2px solid rgba(139, 92, 246, 0.55);
+  padding-left: 8px;
+}
+
+/* Empty State */
+.podhelp-empty {
+  text-align: center;
+  padding: 13px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.podhelp-empty-text {
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.podhelp-demo-btn {
+  background: rgba(99, 102, 241, 0.22);
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  color: #c7d2fe;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.podhelp-demo-btn:hover {
+  background: rgba(99, 102, 241, 0.35);
+}
+
+/* Recent Feed */
+.podhelp-feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.podhelp-clear-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.podhelp-clear-btn:hover {
+  color: #cbd5e1;
+}
+
+.podhelp-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.podhelp-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.podhelp-feed-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.podhelp-feed-item.active {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.45);
+}
+
+.podhelp-feed-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.podhelp-feed-term {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+  text-transform: capitalize;
+}
+
+.podhelp-feed-preview {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.podhelp-feed-time {
+  font-size: 10.5px;
+  color: #6ee7b7;
+  font-weight: 600;
+  flex-shrink: 0;
+}
